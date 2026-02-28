@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title id="meta-title">Loading... | CryptoVision</title>
+    <meta id="meta-desc" name="description" content="" />
+    <link id="meta-canonical" rel="canonical" href="" />
+    <meta property="og:type" content="article" />
+    <meta id="og-title" property="og:title" content="" />
+    <meta id="og-desc" property="og:description" content="" />
+    <meta id="og-image" property="og:image" content="" />
+    <meta id="og-url" property="og:url" content="" />
+    <meta property="og:site_name" content="CryptoVision" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta id="tw-title" name="twitter:title" content="" />
+    <meta id="tw-desc" name="twitter:description" content="" />
+    <script id="article-schema" type="application/ld+json">{}</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        brand: { 300: '#6dd8fe', 400: '#20c2fc', 500: '#06aaed', 600: '#0088cb', 700: '#006ca5' }
+                    }
+                }
+            }
+        };
+    </script>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body class="bg-slate-950 text-slate-100 font-sans antialiased selection:bg-brand-500 selection:text-white">
+
+    <!-- Scroll Progress Bar -->
+    <div id="scroll-progress-bar"
+        class="fixed top-0 left-0 h-1 bg-gradient-to-r from-brand-400 to-purple-500 z-[200] transition-none"
+        style="width:0%" role="progressbar" aria-label="Reading progress" aria-valuemin="0" aria-valuemax="100"
+        aria-valuenow="0"></div>
+
+    <!-- Ticker -->
+    <div id="ticker-wrapper" class="bg-slate-900 border-b border-slate-800 overflow-hidden py-2"
+        aria-label="Live crypto price ticker">
+        <div id="ticker-track" class="flex items-center whitespace-nowrap"
+            style="animation: ticker 40s linear infinite;">
+            <span class="text-slate-500 text-sm px-4">Loading prices...</span>
+        </div>
+    </div>
+
+    <!-- Header AdSense -->
+    <div class="flex items-center justify-center bg-slate-900 py-2 border-b border-slate-800">
+        <div class="adsense-placeholder w-full max-w-[728px] h-[90px] flex items-center justify-center rounded-md mx-4"
+            role="complementary" aria-label="Advertisement">
+            <span class="text-xs text-slate-500 font-mono uppercase tracking-widest">Google AdSense Slot — Header Banner
+                (728×90)</span>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="sticky z-50 bg-slate-950/80 backdrop-blur-md border-b border-slate-800/60 shadow-lg" style="top:4px">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16" role="navigation"
+            aria-label="Main navigation">
+            <a href="index.html" class="flex items-center gap-2.5 group" aria-label="CryptoVision Home">
+                <div
+                    class="w-8 h-8 bg-gradient-to-br from-brand-400 to-brand-700 rounded-lg flex items-center justify-center">
+                    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z" />
+                    </svg>
+                </div>
+                <span
+                    class="text-xl font-bold bg-gradient-to-r from-brand-300 to-brand-500 bg-clip-text text-transparent">CryptoVision</span>
+            </a>
+            <div class="flex items-center gap-3">
+                <a href="index.html"
+                    class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-sm font-medium text-slate-300 hover:text-white transition-all border border-slate-700"
+                    aria-label="Back to home">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                    </svg>
+                    <span data-i18n="nav.back">Back</span>
+                </a>
+                <button id="lang-toggle-btn"
+                    class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-sm font-semibold text-slate-300 hover:text-white transition-all border border-slate-700"
+                    aria-label="Toggle Language">
+                    🌐 <span id="lang-label">EN</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Article Content -->
+    <main id="main-content" role="main">
+        <div id="article-loading" class="flex items-center justify-center min-h-[60vh]">
+            <div class="loading-spinner" aria-label="Loading article"></div>
+        </div>
+
+        <div id="article-content-wrapper" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
+            <div class="flex flex-col lg:flex-row gap-10">
+
+                <!-- Article Column -->
+                <article class="lg:flex-1 min-w-0" itemscope itemtype="https://schema.org/Article">
+                    <!-- Breadcrumb -->
+                    <nav aria-label="Breadcrumb" class="mb-6">
+                        <ol class="flex items-center flex-wrap gap-1.5 text-sm text-slate-500">
+                            <li><a href="index.html" class="hover:text-brand-400 transition-colors"
+                                    data-i18n="nav.home">Home</a></li>
+                            <li aria-hidden="true"><svg class="w-3 h-3 inline" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M9 5l7 7-7 7" />
+                                </svg></li>
+                            <li><span id="breadcrumb-category" class="text-slate-400"></span></li>
+                            <li aria-hidden="true"><svg class="w-3 h-3 inline" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M9 5l7 7-7 7" />
+                                </svg></li>
+                            <li><span id="breadcrumb-title"
+                                    class="text-white truncate max-w-[200px] inline-block"></span></li>
+                        </ol>
+                    </nav>
+
+                    <!-- Meta badges -->
+                    <div class="flex items-center gap-3 mb-4 flex-wrap">
+                        <span id="article-category-badge"
+                            class="px-3 py-1 rounded-full bg-brand-500/10 text-brand-400 text-xs font-bold uppercase tracking-wider border border-brand-500/20"
+                            itemprop="articleSection"></span>
+                        <span class="flex items-center gap-1.5 text-slate-500 text-sm">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            <span id="article-read-time"></span>
+                        </span>
+                    </div>
+
+                    <!-- Title -->
+                    <h1 id="article-title"
+                        class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tighter text-white leading-tight mb-5"
+                        itemprop="headline"></h1>
+
+                    <!-- Author + Share -->
+                    <div class="flex items-center flex-wrap gap-4 mb-8 pb-8 border-b border-slate-800">
+                        <div class="flex items-center gap-3">
+                            <div
+                                class="w-10 h-10 rounded-full bg-gradient-to-br from-brand-400 to-purple-500 flex items-center justify-center text-white font-bold text-sm">
+                                CV</div>
+                            <div>
+                                <p class="text-sm font-semibold text-white" itemprop="author">CryptoVision Editorial</p>
+                                <time id="article-date" class="text-xs text-slate-500" itemprop="datePublished"></time>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2 ml-auto">
+                            <span class="text-xs text-slate-500 font-medium" data-i18n="article.share">Share:</span>
+                            <button id="share-twitter"
+                                class="p-2 rounded-lg bg-slate-800 hover:bg-[#1DA1F2] text-slate-400 hover:text-white transition-all"
+                                aria-label="Share on Twitter">
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                    <path
+                                        d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                                </svg>
+                            </button>
+                            <button id="share-telegram"
+                                class="p-2 rounded-lg bg-slate-800 hover:bg-[#26A5E4] text-slate-400 hover:text-white transition-all"
+                                aria-label="Share on Telegram">
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                    <path
+                                        d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.820 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" />
+                                </svg>
+                            </button>
+                            <button id="share-copy"
+                                class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white transition-all"
+                                aria-label="Copy link">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Hero Image -->
+                    <div class="rounded-2xl overflow-hidden mb-8 aspect-video bg-slate-800">
+                        <img id="article-image" src="" alt="" loading="lazy" class="w-full h-full object-cover"
+                            itemprop="image" />
+                    </div>
+
+                    <!-- In-article AdSense Top -->
+                    <div class="adsense-placeholder h-[90px] flex items-center justify-center rounded-xl mb-8"
+                        role="complementary" aria-label="Advertisement">
+                        <span class="text-xs text-slate-500 font-mono uppercase tracking-widest">Google AdSense Slot —
+                            In-Article (728×90)</span>
+                    </div>
+
+                    <!-- Article Body -->
+                    <div id="article-body" class="article-prose" itemprop="articleBody"></div>
+
+                    <!-- In-article AdSense Bottom -->
+                    <div class="adsense-placeholder h-[90px] flex items-center justify-center rounded-xl mt-8"
+                        role="complementary" aria-label="Advertisement">
+                        <span class="text-xs text-slate-500 font-mono uppercase tracking-widest">Google AdSense Slot —
+                            In-Article Bottom (728×90)</span>
+                    </div>
+
+                    <!-- Tags -->
+                    <div class="mt-8 pt-8 border-t border-slate-800">
+                        <div id="article-tags" class="flex flex-wrap gap-2" aria-label="Article tags"></div>
+                    </div>
+
+                    <!-- Prev / Next Navigation -->
+                    <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <a id="prev-article-link" href="#"
+                            class="group hidden items-center gap-3 p-4 rounded-xl bg-slate-900 border border-slate-800 hover:border-brand-700/50 hover:bg-slate-800 transition-all">
+                            <svg class="w-5 h-5 text-slate-500 group-hover:text-brand-400 flex-shrink-0 transition-colors"
+                                fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                            </svg>
+                            <div class="min-w-0">
+                                <p class="text-xs text-slate-500 mb-0.5" data-i18n="article.prev">Previous</p>
+                                <p id="prev-article-title"
+                                    class="text-sm font-medium text-slate-300 group-hover:text-white truncate"></p>
+                            </div>
+                        </a>
+                        <a id="next-article-link" href="#"
+                            class="group hidden items-center gap-3 p-4 rounded-xl bg-slate-900 border border-slate-800 hover:border-brand-700/50 hover:bg-slate-800 transition-all sm:justify-end text-right">
+                            <div class="min-w-0">
+                                <p class="text-xs text-slate-500 mb-0.5" data-i18n="article.next">Next</p>
+                                <p id="next-article-title"
+                                    class="text-sm font-medium text-slate-300 group-hover:text-white truncate"></p>
+                            </div>
+                            <svg class="w-5 h-5 text-slate-500 group-hover:text-brand-400 flex-shrink-0 transition-colors"
+                                fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                            </svg>
+                        </a>
+                    </div>
+
+                    <!-- Related Articles -->
+                    <section class="mt-12" aria-label="Related articles">
+                        <h2 class="text-2xl font-bold text-white mb-6" data-i18n="article.related">Related Articles</h2>
+                        <div id="related-articles" class="grid grid-cols-1 sm:grid-cols-2 gap-5"></div>
+                    </section>
+                </article>
+
+                <!-- Sidebar -->
+                <aside class="lg:w-[300px] flex-shrink-0 space-y-6" aria-label="Article sidebar">
+                    <div class="sticky top-24 space-y-6">
+                        <!-- Table of Contents -->
+                        <div id="toc-widget" class="bg-slate-900 rounded-2xl p-5 border border-slate-800">
+                            <h3 class="text-base font-bold text-white mb-3">
+                                <span data-i18n="article.toc">Contents</span>
+                            </h3>
+                            <nav id="toc-list" class="space-y-1 text-sm" aria-label="Table of contents"></nav>
+                        </div>
+                        <!-- Sidebar AdSense -->
+                        <div class="adsense-placeholder min-h-[600px] flex items-center justify-center rounded-xl"
+                            role="complementary" aria-label="Advertisement">
+                            <div class="text-center p-4">
+                                <span class="text-xs text-slate-500 font-mono uppercase tracking-widest block">Google
+                                    AdSense Slot</span>
+                                <span class="text-xs text-slate-600 font-mono block mt-1">Sticky Sidebar
+                                    (300×600)</span>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 border-t border-slate-800 mt-12" role="contentinfo">
+        <!-- Footer AdSense Banner -->
+        <div class="flex items-center justify-center py-4 border-b border-slate-800 bg-slate-950">
+            <div id="adsense-footer"
+                class="adsense-placeholder w-full max-w-[728px] h-[90px] flex items-center justify-center rounded-md mx-4"
+                role="complementary" aria-label="Advertisement">
+                <span class="text-xs text-slate-500 font-mono uppercase tracking-widest">Google AdSense Slot — Footer
+                    Banner
+                    (728×90)</span>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-10">
+                <div class="md:col-span-2">
+                    <a href="index.html" class="flex items-center gap-2.5 mb-4" aria-label="WealthNet LK Home">
+                        <div
+                            class="w-9 h-9 bg-gradient-to-br from-violet-500 to-purple-700 rounded-xl flex items-center justify-center shadow-md">
+                            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                                aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                        </div>
+                        <div class="flex flex-col leading-none">
+                            <span
+                                class="text-lg font-black bg-gradient-to-r from-violet-300 to-fuchsia-400 bg-clip-text text-transparent">WealthNet</span>
+                            <span class="text-xs font-bold text-slate-500 tracking-widest uppercase">LK</span>
+                        </div>
+                    </a>
+                    <p class="text-slate-400 text-sm leading-relaxed max-w-sm" data-i18n="footer.tagline">Financial
+                        Literacy,
+                        Trading Education, AI Skills & Digital Productivity — in simple language.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-white mb-3 text-sm uppercase tracking-wider"
+                        data-i18n="footer.topics">Topics
+                    </h4>
+                    <ul class="space-y-2 text-sm text-slate-400" id="footer-categories">
+                        <!-- Populated by JS -->
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-white mb-3 text-sm uppercase tracking-wider" data-i18n="footer.legal">
+                        Legal</h4>
+                    <ul class="space-y-2 text-sm text-slate-400">
+                        <li><a href="about.html" class="hover:text-white transition-colors duration-200"
+                                data-i18n="footer.about">About Us</a></li>
+                        <li><a href="contact.html" class="hover:text-white transition-colors duration-200"
+                                data-i18n="footer.contact">Contact Us</a></li>
+                        <li><a href="privacy.html" class="hover:text-white transition-colors duration-200"
+                                data-i18n="footer.privacy">Privacy Policy</a></li>
+                        <li><a href="terms.html" class="hover:text-white transition-colors duration-200"
+                                data-i18n="footer.terms">Terms & Disclaimer</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-slate-800 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <p class="text-slate-500 text-sm" data-i18n="footer.copyright">© 2026 WealthNet LK. All rights reserved.
+                </p>
+                <p class="text-slate-600 text-xs" data-i18n="footer.risk">Content is for educational purposes only. Not
+                    financial advice.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back-to-Top -->
+    <button id="back-to-top"
+        class="fixed bottom-6 right-6 z-40 w-12 h-12 rounded-full bg-brand-600 hover:bg-brand-500 text-white shadow-lg flex items-center justify-center transition-all duration-300 opacity-0 translate-y-4 pointer-events-none"
+        aria-label="Back to top">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18" />
+        </svg>
+    </button>
+    <!-- Toast -->
+    <div id="toast"
+        class="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm font-medium shadow-xl transition-all duration-300 opacity-0 translate-y-2 pointer-events-none"
+        role="alert" aria-live="polite"></div>
+
+    <script src="article.js" defer></script>
+</body>
+
+</html>
